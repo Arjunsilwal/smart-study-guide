@@ -2,6 +2,16 @@
 
 A small backend that turns messy technical notes into a study guide. You upload a markdown or text file, choose a topic and an audience, and a writing team drafts a guide that stays inside those notes. A separate check compares the draft with the source. If the check fails, the draft is revised automatically, at most twice. The guide then waits for you to approve it or send feedback.
 
+## How it looks
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) after setup. The first screen is the account page.
+
+![Sign-in screen](docs/sign-in.png)
+
+After you upload a note and open a finished guide, the workspace shows your files, the job status, the critique, and the draft.
+
+![Guide workspace with an approved draft](docs/workspace.png)
+
 ## Setup
 
 Python 3.12 is required. This project is pinned to 3.12 because current CrewAI and LangGraph releases do not reliably support newer Python versions.
