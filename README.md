@@ -66,10 +66,12 @@ curl -s -X POST $BASE/jobs/$JOB_ID/feedback \
   -d '{"feedback":"Add a short warning about merge conflicts using only the notes."}'
 ```
 
-Poll until `status` is `Reviewing` again, then approve and download:
+Poll until `status` is `Reviewing` again, then approve. Approval saves the guide in the background, so poll until `status` is `Approved` before downloading:
 
 ```bash
 curl -s -X POST $BASE/jobs/$JOB_ID/approve -H "Authorization: Bearer $TOKEN"
+
+# Poll GET /jobs/$JOB_ID until status is Approved, then:
 curl -s -X GET $BASE/jobs/$JOB_ID/download -H "Authorization: Bearer $TOKEN" -o git-branching-guide.md
 ```
 
