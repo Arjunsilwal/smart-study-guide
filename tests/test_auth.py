@@ -42,6 +42,15 @@ def test_users_only_see_their_own_notes(client):
     assert stolen_job.status_code == 404
 
 
+def test_job_runner_can_open_the_database_after_startup(client):
+    from app.services.runner import _session_factory
+
+    factory = _session_factory()
+    assert factory is not None
+    db = factory()
+    db.close()
+
+
 def test_notes_upload_requires_login(client):
     response = client.post(
         "/documents",

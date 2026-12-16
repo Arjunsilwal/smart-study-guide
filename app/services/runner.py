@@ -6,8 +6,8 @@ from pathlib import Path
 from sqlalchemy import select
 
 from app.core.config import get_settings
+from app.db import session as session_module
 from app.db.models import Document, Job, JobStatus, Revision
-from app.db.session import SessionLocal
 from app.graph.runtime import runtime
 from app.services.context import curate_context
 
@@ -23,10 +23,17 @@ def resume_job(job_id: int, payload: dict) -> None:
     _run(job_id, resume_payload=payload)
 
 
+def _session_factory():
+    # Look this up at call time. Importing SessionLocal directly keeps the
+    # None value from before init_db() runs, and the job then stays Pending.
+    return session_module.SessionLocal
+
+
 def _run(job_id: int, resume_payload: dict | None) -> None:
-    if SessionLocal is None:
+    factory = _session_factory()
+    if factory is None:
         return
-    db = SessionLocal()
+    db = factory()
     try:
         _run_with_session(db, job_id, resume_payload)
     except Exception as exc:
