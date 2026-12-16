@@ -6,6 +6,13 @@ def _auth_header(client, email: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token.json()['access_token']}"}
 
 
+def test_home_page_is_the_browser_app(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Study Guide" in response.text
+    assert "/static/app.js" in response.text
+
+
 def test_register_rejects_a_short_password(client):
     response = client.post("/auth/register", json={"email": "short@example.com", "password": "short"})
     assert response.status_code == 422

@@ -1,0 +1,191 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5e584f;
+  --line: #e4dcd0;
+  --paper: #f6f1e8;
+  --card: #fffdf8;
+  --teal: #0c5c59;
+  --teal-deep: #084743;
+  --amber: #8a5a12;
+  --amber-bg: #f8ecd4;
+  --green: #1f6b3a;
+  --green-bg: #e5f3ea;
+  --red: #8d2d2d;
+  --red-bg: #f8e6e4;
+  --shadow: 0 18px 50px rgba(48, 36, 18, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(12, 92, 89, 0.08), transparent 28rem),
+    var(--paper);
+  font: 16px/1.5 "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+h1, h2, h3 { font-family: Palatino, "Iowan Old Style", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.intro {
+  padding: 4.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mark {
+  font-family: Palatino, Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.intro h1 {
+  max-width: 11ch;
+  margin: 4rem 0 1rem;
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  line-height: 0.92;
+}
+
+.intro p { max-width: 36rem; color: var(--muted); font-size: 1.05rem; }
+
+.steps { display: flex; gap: 1.5rem; color: var(--muted); font-size: 0.92rem; }
+
+.panel {
+  margin: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card { width: min(100%, 26rem); }
+
+.switcher { display: flex; gap: 0.4rem; margin-bottom: 1.5rem; }
+
+.switcher button, .quiet, .primary, .danger {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0.55rem 0.95rem;
+}
+
+.switcher button.active, .primary {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+
+.primary { padding: 0.75rem 1.1rem; }
+
+.danger { color: var(--red); }
+
+label { display: block; margin: 0.9rem 0 0.35rem; font-size: 0.86rem; color: var(--muted); }
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+textarea { min-height: 7rem; resize: vertical; }
+
+.error {
+  margin-top: 0.8rem;
+  color: var(--red);
+  background: var(--red-bg);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+}
+
+.shell { max-width: 1180px; margin: 0 auto; padding: 1.4rem; }
+
+.topbar, .row, .job-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.topbar { margin-bottom: 1.4rem; }
+
+.who { color: var(--muted); }
+
+.workspace { display: grid; grid-template-columns: 340px 1fr; gap: 1rem; align-items: start; }
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.box h2 { margin: 0 0 0.8rem; font-size: 1.45rem; }
+
+.file input { padding: 0.55rem; }
+
+.list { display: grid; gap: 0.45rem; }
+
+.item, .job {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.75rem 0.8rem;
+}
+
+.item.active, .job.active { border-color: var(--teal); background: #f3faf9; }
+
+.item small, .job small, .meta { color: var(--muted); }
+
+.pill {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  background: #efe8dc;
+}
+
+.pill.Drafting, .pill.Pending { background: var(--amber-bg); color: var(--amber); }
+.pill.Reviewing { background: #e4f3f2; color: var(--teal-deep); }
+.pill.Approved { background: var(--green-bg); color: var(--green); }
+.pill.Failed { background: var(--red-bg); color: var(--red); }
+
+.empty { color: var(--muted); margin: 0.4rem 0; }
+
+.guide {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  overflow: auto;
+}
+
+.guide h1, .guide h2, .guide h3 { margin: 1rem 0 0.4rem; }
+.guide pre { background: #1c1915; color: #f6f1e8; padding: 0.8rem; border-radius: 12px; overflow: auto; }
+.guide code { font-family: "SF Mono", ui-monospace, monospace; font-size: 0.92em; }
+.guide blockquote { margin-left: 0; padding-left: 0.8rem; border-left: 3px solid var(--amber); color: var(--amber); }
+
+.critique { white-space: pre-wrap; color: var(--muted); }
+
+.actions { justify-content: flex-start; margin-top: 0.8rem; }
+
+@media (max-width: 860px) {
+  .auth, .workspace { grid-template-columns: 1fr; }
+  .intro { padding: 2rem 1.3rem 0.5rem; }
+  .intro h1 { margin-top: 1.5rem; font-size: 3.2rem; }
+  .panel { margin: 1rem; }
+}

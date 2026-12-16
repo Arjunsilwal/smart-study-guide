@@ -27,7 +27,7 @@ Start the API:
 uv run uvicorn app.main:app --reload
 ```
 
-Interactive docs are at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Use **Authorize** with the email and password you registered. The login form expects the email in the username field.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the browser app. From there you can create an account, upload notes, start a guide, read the draft, send feedback, approve it, and download the markdown. The API console remains at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 ## Demo
 
@@ -111,6 +111,7 @@ They cover topic filtering, the two-loop cap, user isolation, and that the workf
 
 ## Project layout
 
+- `app/static` — browser app for accounts, notes, and review
 - `app/api` — register, login, uploads, and jobs
 - `app/db` — SQLAlchemy models and the SQLite session
 - `app/core` — settings, password hashing, and JWT checks
