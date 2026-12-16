@@ -3,7 +3,8 @@
 import json
 import re
 
-from app.core.config import get_settings, litellm_model_name
+from app.core.config import get_settings
+from app.services.gemini import generate_text
 
 JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
@@ -25,8 +26,6 @@ def evaluate_draft(topic: str, audience: str, curated_context: str, draft: str) 
     if not settings.google_api_key.strip():
         raise RuntimeError("GOOGLE_API_KEY is not set")
 
-    import litellm
-
     prompt = (
         "You are a study-guide evaluator. Compare the draft to the curated source notes.\n"
         "Fail the draft if it states a fact, command, or code example that the notes do not support, "
@@ -38,13 +37,11 @@ def evaluate_draft(topic: str, audience: str, curated_context: str, draft: str) 
         f"Curated source notes:\n{curated_context}\n\n"
         f"Draft:\n{draft}"
     )
-    response = litellm.completion(
-        model=litellm_model_name(settings.gemini_model),
+    content = generate_text(
+        prompt,
+        model=settings.gemini_model,
         api_key=settings.google_api_key,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0,
     )
-    content = response.choices[0].message.content or ""
     try:
         return _parse_verdict(content)
     except (ValueError, json.JSONDecodeError, TypeError):

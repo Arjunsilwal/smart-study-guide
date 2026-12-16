@@ -1,6 +1,7 @@
 """CrewAI writing team. Each run sees only the current draft, source snippets, and critique."""
 
-from app.core.config import get_settings, litellm_model_name
+from app.core.config import get_settings
+from app.services.gemini import GeminiInteractionsLLM
 
 AUDIENCE_GUIDANCE = {
     "beginner": (
@@ -40,13 +41,11 @@ def generate_draft(
     if not settings.google_api_key.strip():
         raise RuntimeError("GOOGLE_API_KEY is not set")
 
-    from crewai import Agent, Crew, LLM, Process, Task
+    from crewai import Agent, Crew, Process, Task
 
-    llm = LLM(
-        model=litellm_model_name(settings.gemini_model),
+    llm = GeminiInteractionsLLM(
+        model=settings.gemini_model,
         api_key=settings.google_api_key,
-        temperature=0.2,
-        is_litellm=True,
     )
     brief = _scoped_brief(topic, audience, curated_context, draft, critique)
 

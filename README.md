@@ -15,7 +15,7 @@ cp .env.example .env
 Open `.env` and set `GOOGLE_API_KEY` to a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). Leave the key out of git. `.env` is ignored. `.env.example` lists every setting:
 
 - `GOOGLE_API_KEY` — Gemini key used by the writing team and the evaluator
-- `GEMINI_MODEL` — defaults to `gemini-2.5-flash`
+- `GEMINI_MODEL` — defaults to `gemini-4-hydrogen`. Calls go to Google's Interactions API at `https://generativelanguage.googleapis.com/v1beta/interactions`, which is the quickstart for current AI Studio keys. The key is sent as the `x-goog-api-key` header and is never written to the repo.
 - `JWT_SECRET` — long random string used to sign login tokens
 - `DATABASE_URL` — defaults to a local SQLite file, `sqlite:///./app.db`
 - `CHECKPOINT_PATH` — SQLite file where a paused review can be resumed
@@ -79,7 +79,7 @@ Audience values are `beginner` and `junior_developer`. Job statuses are `Pending
 
 ## Why CrewAI and LangGraph are split
 
-CrewAI is the writing team. Four agents run in order inside one step:
+CrewAI is the writing team. The four agents still run in order inside one step. Their model calls go through `app/services/gemini.py`, which posts to the Interactions API as `gemini-4-hydrogen`. CrewAI keeps the roles and the handoff. The client matches the Interactions quickstart from AI Studio.
 
 1. **Technical Outliner** builds a 3-to-4 section outline for the audience.
 2. **Technical Writer** drafts the guide from that outline and the curated notes.
@@ -114,5 +114,6 @@ They cover topic filtering, the two-loop cap, user isolation, and that the workf
 - `app/core` — settings, password hashing, and JWT checks
 - `app/services/context.py` — heading filter that keeps snippets for one topic
 - `app/agents/crew.py` — the four Gemini agents
+- `app/services/gemini.py` — Interactions API client used by the writing team and the evaluator
 - `app/graph` — state, evaluator routing, checkpoint, and human interrupt
 - `samples/multi_topic_notes.md` — notes used in the demo
