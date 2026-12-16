@@ -15,7 +15,7 @@ cp .env.example .env
 Open `.env` and set `GOOGLE_API_KEY` to a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). Leave the key out of git. `.env` is ignored. `.env.example` lists every setting:
 
 - `GOOGLE_API_KEY` — Gemini key used by the writing team and the evaluator
-- `GEMINI_MODEL` — defaults to `gemini-4-hydrogen`. Calls go to Google's Interactions API at `https://generativelanguage.googleapis.com/v1beta/interactions`, which is the quickstart for current AI Studio keys. The key is sent as the `x-goog-api-key` header and is never written to the repo.
+- `GEMINI_MODEL` — defaults to `gemini-4-hydrogen`. Calls go to Google's Interactions API at `https://generativelanguage.googleapis.com/v1beta/interactions`, which is the quickstart for current AI Studio keys. The key is sent as the `x-goog-api-key` header and is never written to the repo. A temporary overload is retried a few times before the job is marked Failed.
 - `JWT_SECRET` — long random string used to sign login tokens
 - `DATABASE_URL` — defaults to a local SQLite file, `sqlite:///./app.db`
 - `CHECKPOINT_PATH` — SQLite file where a paused review can be resumed
