@@ -72,7 +72,7 @@ The API console is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 uv run pytest
 ```
 
-Thirteen tests run without calling Gemini. They cover topic filtering, the two-loop cap, user isolation, graph compilation, the home page, and a retry when the model returns a busy response. There is no CI workflow, so nothing runs on push except what you run locally.
+Fourteen tests run without calling Gemini. They cover topic filtering, the two-loop cap, user isolation, graph compilation, the home page, a retry when the model returns a busy response, and the review pause: feedback resumes the same run, then approval ends it. There is no CI workflow, so nothing runs on push except what you run locally.
 
 ## Tech stack
 
