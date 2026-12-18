@@ -53,7 +53,7 @@ uv sync
 cp .env.example .env
 ```
 
-Open `.env` and set `GOOGLE_API_KEY` to a key from [Google AI Studio](https://aistudio.google.com/apikey). Leave `GEMINI_MODEL` as `gemini-4-hydrogen` unless you have a reason to change it. Do not commit `.env`.
+Open `.env` and set `GOOGLE_API_KEY` to a key from [Google AI Studio](https://aistudio.google.com/apikey). Leave `GEMINI_MODEL` as `gemini-3.5-flash-lite`. That is the fast general model. `gemini-4-hydrogen` is higher quality, but it often stalls under load and the job then fails after two minutes. Do not commit `.env`.
 
 Without a key, accounts, uploads, and tests still run. Starting a guide marks that job `Failed` with `GOOGLE_API_KEY is not set`.
 
@@ -84,7 +84,7 @@ Fourteen tests run without calling Gemini. They cover topic filtering, the two-l
 | Writing | CrewAI | Four roles run in a fixed order inside one step. |
 | Control flow | LangGraph | The retry edge and the pause sit outside the crew. |
 | Paused runs | SQLite checkpointer | Approve and feedback resume the same run. |
-| Model | Gemini Interactions API | `gemini-4-hydrogen` matches the current AI Studio quickstart. |
+| Model | Gemini Interactions API | `gemini-3.5-flash-lite` answers quickly enough for four writing calls plus a check. |
 | Install | uv, Python 3.12 | The AI libraries in this project are pinned to 3.12. |
 
 ## Limitations

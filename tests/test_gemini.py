@@ -39,5 +39,5 @@ def test_gemini_retries_when_the_model_is_busy(monkeypatch):
     monkeypatch.setattr("app.services.gemini.request.urlopen", fake_urlopen)
     monkeypatch.setattr("app.services.gemini.time.sleep", lambda _seconds: None)
 
-    assert generate_text("hi", model="gemini-4-hydrogen", api_key="test-key") == "pong"
+    assert generate_text("hi", model="gemini-3.5-flash-lite", api_key="test-key") == "pong"
     assert calls["n"] == 3
